@@ -2,19 +2,10 @@
 
 # Installation
 
-
-### zsh
-
-#### oh-my-zsh
-
-
-	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-
-
-
 ### Install from source
 
+    # yay
+    sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si
     # oh-my-zsh
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
     # powerlevel10k
@@ -28,7 +19,7 @@
     curl -fsSL https://install.danklinux.com | sh
 
 
-## Post Installation
+# Post Installation
 
 ### Blacklist Radeon
 
