@@ -40,7 +40,12 @@ alias vi=nvim
 
 export PATH="$HOME/codes/commands/:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+
 source <(chezmoi completion zsh)
+
+alias k=kubectl
+alias w=watch -x
+source <(helm completion zsh)
 
 # Kitty config
 # kitty + complete setup zsh | source /dev/stdin

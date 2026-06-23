@@ -21,6 +21,15 @@
 
 # Post Installation
 
+## Configure
+
+change default shell to zsh
+
+
+    # Install missing packages
+    yay -S --needed $(cat packages.txt)
+
+
 ### Blacklist Radeon
 
 /etc/modprobe.d/blacklist.conf
