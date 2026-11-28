@@ -20,7 +20,7 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 
-export EDITOR="/usr/bin/nvim"
+export EDITOR="nvim"
 export ZSH="$HOME/.oh-my-zsh"
 export PATH="$HOME/bin:$PATH"
 export GEM_HOME=$HOME/.gem
@@ -40,13 +40,13 @@ alias vi=nvim
 
 export PATH="$HOME/.local/bin:$PATH"
 
-source <(chezmoi completion zsh)
+(( $+commands[chezmoi] )) && source <(chezmoi completion zsh)
 
 alias k=kubectl
 alias w=watch -x
-source <(helm completion zsh)
+(( $+commands[helm] )) && source <(helm completion zsh)
 
-source <(zarf completion zsh)
+(( $+commands[zarf] )) && source <(zarf completion zsh)
 export OCI_REPO=registry.lan.artifact.se
 
 # Kitty config
