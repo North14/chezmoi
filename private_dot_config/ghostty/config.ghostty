@@ -1,0 +1,25 @@
+# Main Ghostty configuration
+# Colors are managed by DMS in ~/.config/ghostty/themes/dankcolors
+theme = dankcolors
+
+# Font
+font-family = DejaVuSansM Nerd Font Mono
+font-size = 12
+
+# Window
+window-decoration = false
+window-padding-x = 12
+window-padding-y = 12
+
+# Cursor & pointer
+cursor-style = block
+cursor-style-blink = true
+mouse-hide-while-typing = true
+
+# Scrollback & UI
+scrollback-limit-lines = 10000
+app-notifications = no-clipboard-copy,no-config-reload
+
+# Keybinds
+keybind = shift+enter=text:\n
+keybind = ctrl+shift+enter=text:\x1b\r
