@@ -38,7 +38,6 @@ source $ZSH/oh-my-zsh.sh
 alias vim=nvim
 alias vi=nvim
 
-export PATH="$HOME/codes/commands/:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 source <(chezmoi completion zsh)
@@ -46,6 +45,9 @@ source <(chezmoi completion zsh)
 alias k=kubectl
 alias w=watch -x
 source <(helm completion zsh)
+
+source <(zarf completion zsh)
+export OCI_REPO=registry.lan.artifact.se
 
 # Kitty config
 # kitty + complete setup zsh | source /dev/stdin

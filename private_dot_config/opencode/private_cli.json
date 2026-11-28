@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "everforest"
+  },
+  "keybinds": {
+    "leader": "ctrl+w",
+    "session.tab.previous": ["<leader>h", "<leader>k", "alt+up"],
+    "session.tab.next": ["<leader>j", "<leader>l", "alt+down"],
+    "session.list": "<leader>space",
+    "session.half.page.down": "ctrl+d",
+    "session.half.page.up": "ctrl+u",
+    "session.tab.close": "<leader>q,<leader>w"
+  }
+}
