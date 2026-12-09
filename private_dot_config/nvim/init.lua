@@ -44,6 +44,8 @@ vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.list = true
 vim.opt.listchars = { eol = '$', tab = '>-', trail = '~' }
+vim.opt.foldmethod = 'syntax'
+vim.opt.foldlevelstart = 99
 
 vim.cmd('syntax on')
 vim.cmd('filetype plugin indent on')
@@ -111,87 +113,96 @@ vim.opt.laststatus = 2
 vim.fn['coc#add_extension'](
   'coc-json', 'coc-prettier', 'coc-html', 'coc-yaml', 'coc-css',
   'coc-tsserver', 'coc-eslint', 'coc-python', 'coc-markdownlint',
-  'coc-marketplace', 'coc-emmet', 'coc-lists', 'coc-snippets', 'coc-go'
+  'coc-marketplace', 'coc-emmet', 'coc-lists', 'coc-snippets', 'coc-go',
+  'coc-rust-analyzer'
 )
 
 vim.cmd('highlight Normal ctermbg=NONE guibg=NONE')
 
 local function get_secure_openrouter_key()
-  if vim.g.minuet_openrouter_key and vim.g.minuet_openrouter_key ~= '' then
+  if vim.g.minuet_openrouter_key ~= nil then
     return vim.g.minuet_openrouter_key
   end
 
-  local handle = io.popen('secret-tool lookup service openrouter')
-  if not handle then return '' end
-
-  local result = handle:read('*a')
-  handle:close()
-  local clean_key = result:gsub('%s+', '')
-  if clean_key ~= '' then
-    vim.g.minuet_openrouter_key = clean_key
-    return clean_key
+  if vim.fn.executable('secret-tool') ~= 1 then
+    vim.g.minuet_openrouter_key = ''
+    return ''
   end
 
-  vim.notify("Minuet: Couldn't pull OpenRouter token from secure storage.", vim.log.levels.ERROR)
-  return ''
+  local handle = io.popen('secret-tool lookup service openrouter 2>/dev/null')
+  if not handle then
+    vim.g.minuet_openrouter_key = ''
+    return ''
+  end
+
+  local result = handle:read('*a') or ''
+  handle:close()
+  local clean_key = result:gsub('%s+', '')
+  vim.g.minuet_openrouter_key = clean_key
+  return clean_key
 end
 
-require('minuet').setup {
-  provider = 'openai_compatible',
-  notify = 'debug',
-  request_timeout = 2.5,
-  throttle = 1500,
-  debounce = 600,
-  provider_options = {
-    openai_compatible = {
-      name = 'OpenRouter-deepseek',
-      end_point = 'https://openrouter.ai/api/v1/chat/completions',
-      model = 'deepseek/deepseek-v4-flash',
-      api_key = get_secure_openrouter_key,
-      optional = {
-        max_tokens = 128,
-        top_p = 0.9,
-        provider = { sort = 'throughput' },
-        reasoning = { effort = 'none' },
-      },
-    },
-  },
-  virtualtext = {
-    auto_trigger_ft = { '*' },
-    keymap = {
-      accept = '<A-A>',
-      accept_line = '<A-a>',
-      accept_n_lines = '<A-z>',
-      prev = '<A-N>',
-      next = '<A-n>',
-      dismiss = '<A-e>',
-    },
-  },
-  duet = {
+local openrouter_key = get_secure_openrouter_key()
+
+if openrouter_key ~= '' then
+  require('minuet').setup {
     provider = 'openai_compatible',
-    preview = { cursor = '@' },
+    notify = 'debug',
+    request_timeout = 2.5,
+    throttle = 1500,
+    debounce = 600,
     provider_options = {
       openai_compatible = {
         name = 'OpenRouter-deepseek',
         end_point = 'https://openrouter.ai/api/v1/chat/completions',
-        model = 'moonshotai/kimi-k3',
+        model = 'deepseek/deepseek-v4-flash',
         api_key = get_secure_openrouter_key,
-        stream = true,
         optional = {
+          max_tokens = 128,
           top_p = 0.9,
-          reasoning = { effort = 'none' },
           provider = { sort = 'throughput' },
+          reasoning = { effort = 'none' },
         },
       },
     },
-  },
-}
+    virtualtext = {
+      auto_trigger_ft = { '*' },
+      keymap = {
+        accept = '<A-A>',
+        accept_line = '<A-a>',
+        accept_n_lines = '<A-z>',
+        prev = '<A-N>',
+        next = '<A-n>',
+        dismiss = '<A-e>',
+      },
+    },
+    duet = {
+      provider = 'openai_compatible',
+      preview = { cursor = '@' },
+      provider_options = {
+        openai_compatible = {
+          name = 'OpenRouter-deepseek',
+          end_point = 'https://openrouter.ai/api/v1/chat/completions',
+          model = 'moonshotai/kimi-k3',
+          api_key = get_secure_openrouter_key,
+          stream = true,
+          optional = {
+            top_p = 0.9,
+            reasoning = { effort = 'none' },
+            provider = { sort = 'throughput' },
+          },
+        },
+      },
+    },
+  }
+
+  vim.keymap.set('n', '<A-p>', ':Minuet duet predict<CR>', { silent = true })
+  vim.keymap.set('n', '<A-a>', ':Minuet duet apply<CR>', { silent = true })
+  vim.keymap.set('n', '<A-d>', ':Minuet duet dismiss<CR>', { silent = true })
+end
 
 vim.g.AutoPairsShortcutJump = ''
 vim.g.AutoPairsShortcutToggle = ''
-vim.keymap.set('n', '<A-p>', ':Minuet duet predict<CR>', { silent = true })
-vim.keymap.set('n', '<A-a>', ':Minuet duet apply<CR>', { silent = true })
-vim.keymap.set('n', '<A-d>', ':Minuet duet dismiss<CR>', { silent = true })
 
 require('codecompanion').setup({
   adapters = {
