@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tmux_cmd=(tmux)
+if [[ -n "${GHOSTTY_TMUX_SOCKET:-}" ]]; then
+  tmux_cmd+=(-L "$GHOSTTY_TMUX_SOCKET")
+fi
+
+# Guard against accidental nesting if invoked from inside tmux
+if [[ -n "${TMUX:-}" ]]; then
+  exec "${SHELL:-/run/current-system/sw/bin/zsh}"
+fi
+
+# Optional argument: attach to or create a named PERSISTENT session
+if [[ $# -ge 1 && -n "${1:-}" ]]; then
+  target="$1"
+  if ! "${tmux_cmd[@]}" has-session -t "=$target" 2>/dev/null; then
+    "${tmux_cmd[@]}" new-session -d -s "$target" -c "$PWD"
+    "${tmux_cmd[@]}" set-option -t "=$target:" @ephemeral 0
+    "${tmux_cmd[@]}" set-option -t "=$target:" destroy-unattached off
+  fi
+  exec "${tmux_cmd[@]}" attach-session -t "=$target"
+fi
+
+# Default (Ghostty window launch): create an atomic ephemeral session tmp-N
+i=1
+session=""
+while true; do
+  candidate="tmp-${i}"
+  if "${tmux_cmd[@]}" new-session -d -s "$candidate" -c "$PWD" 2>/dev/null; then
+    session="$candidate"
+    break
+  fi
+  ((i++))
+done
+
+# Tag as ephemeral; tmux's client-attached hook enables destroy-unattached
+# immediately after attach so there is no detached-before-attach race.
+"${tmux_cmd[@]}" set-option -t "=$session:" @ephemeral 1
+exec "${tmux_cmd[@]}" attach-session -t "=$session"
