@@ -1,0 +1,18 @@
+{
+  "model": "Gemini Helium (High)",
+  "permissions": {
+    "allow": [
+      "read_file(/nix/store)",
+      "read_file(/nix/var/nix/profiles)",
+      "read_file(/run/current-system)",
+      "read_file(/home/artifact/.nix-profile)",
+      "read_file(/home/artifact/.local/state/nix/profiles)"
+    ]
+  },
+  "trustedWorkspaces": [
+    "/home/artifact/.local/share/chezmoi",
+    "/home/artifact/Downloads",
+    "/tmp/",
+    "/home/artifact/Documents"
+  ]
+}
