@@ -1,6 +1,8 @@
 {
   "snippets.ultisnips.pythonPrompt": false,
   "json.schemaDownload.trustedDomains": {
-    "https://opencode.ai": true
+    "https://opencode.ai": true,
+    "https://www.schemastore.org": true,
+    "https://json.schemastore.org": true
   }
 }
