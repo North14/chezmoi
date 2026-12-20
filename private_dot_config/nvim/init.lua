@@ -13,7 +13,6 @@ vim.cmd [[
   Plug 'junegunn/fzf.vim'
   Plug 'jmcantrell/vim-virtualenv'
   Plug 'tpope/vim-sensible'
-  Plug 'tpope/vim-vinegar'
   Plug 'tpope/vim-surround'
   Plug 'lervag/vimtex'
   Plug 'jiangmiao/auto-pairs'

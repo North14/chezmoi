@@ -1,0 +1,3 @@
+ERR 2026-12-20T10:53:21.598 ?.32       vim_mktempdir:3479: tempdir root has invalid permissions (40777): /tmp/nvim.artifact
+ERR 2026-12-20T10:53:24.710 ?.33       vim_mktempdir:3479: tempdir root has invalid permissions (40777): /tmp/nvim.artifact
+ERR 2026-12-20T10:53:31.231 ?.32       vim_mktempdir:3479: tempdir root has invalid permissions (40777): /tmp/nvim.artifact
